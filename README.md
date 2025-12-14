@@ -1,82 +1,196 @@
-## Krousty-Books - Bibliothèque Full Stack
+# Blog API - Projet Spring Boot (Condorcet)
 
-##  Objectif du projet
+## Sujet choisi
 
-Cette application permet de :
-- Consulter les livres disponibles,
-- Emprunter et rendre des livres,
-- Gérer les stocks,
-- Administrer la bibliothèque (ajout, modification, suppression des livres).
+API RESTful permettant la gestion complète d’un blog moderne, développée avec Spring Boot.
 
-Les rôles utilisateurs sont gérés via Auth0 (admin / utilisateur simple).
+Fonctionnalités principales :
+- Gestion des utilisateurs (auteurs)
+- Création et gestion d’articles (posts)
+- Commentaires sur les articles
+- Catégorisation et étiquetage des articles
 
-## Prérequis
+Le projet respecte les exigences :
+- **5 entités minimum**
+- Relations `@OneToMany` / `@ManyToOne`
+- Au moins une `@ManyToMany` (ici deux : Post ↔ Category et Post ↔ Tag)
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/Mac/Linux)
-- Git
-- PowerShell / Terminal
-- Compte GitHub (pour CI/CD)
+## Diagramme de classes
 
-## Lancement 
+```mermaid
+classDiagram
+    class User {
+        +Long id
+        +String username
+        +String email
+        +String name
+    }
+    class Post {
+        +Long id
+        +String title
+        +String content
+        +LocalDateTime createdAt
+    }
+    class Comment {
+        +Long id
+        +String text
+        +LocalDateTime createdAt
+    }
+    class Category {
+        +Long id
+        +String name
+        +String description
+    }
+    class Tag {
+        +Long id
+        +String name
+    }
 
-- git clone https://github.com/SafouaneHaddadi/Krousty-Book.git 
-- cd Krousty-Books
-- docker compose up --build -d
+    User "1" --> "0..*" Post : writes
+    User "1" --> "0..*" Comment : writes
+    Post "1" --> "0..*" Comment : has
+    Comment --> "1" Post : belongs to
+    Comment --> "1" User : written by
+    Post --> "1" User : written by
 
-L’application sera disponible sur :
+    Post "0..*" --> "0..*" Category : categorized in
+    Post "0..*" --> "0..*" Tag : tagged with
+```
+## Technologies utilisées
 
-- Frontend : http://localhost:4200
-- Backend API : http://localhost:8082
-- PostgreSQL : localhost:5432
+• Spring Boot 3.x  
+• Spring Data JPA  
+• PostgreSQL (Docker Compose)  
+• Maven  
+• Lombok (optionnel)  
+• Postman  
 
-## Structure du projet
+---
 
-- Krousty-Books/
-- │
-- ├── backend/  # API Spring Boot (Java 21)   
-- ├── frontend/ # Application Angular
-- ├── .dockerignore 
-- ├── .env          
-- ├── .gitignore
-- ├── docker-compose.yml
-- └── README.md
+## Lancement du projet
 
-## Commandes utiles
-- docker compose up --build -d # démarrer tout
-- docker compose down --volumes 
-- docker compose logs -f backend
-- docker compose logs -f frontend
-- docker compose up --build -d
-- docker compose ps
-- docker builder prune -f # nettoyer le cache Docker (si bug)
+### Prérequis
+- Java 17 ou supérieur  
+- Maven  
+- Docker et Docker Compose  
+- Git  
 
-## Flux Git 
-- main → version stable
-- develop → intégration continue
-- feature/... → développement de fonctionnalités
+### Démarrage
 
- Note :  Les branches main et develop sont protégées.
-Les PR doivent être approuvées avant merge.
+Clonage du projet :
 
-## Critères de qualité (DoD)
+    git clone https://github.com/SafouaneHaddadi/blog-api-condorcet.git
+    cd blog-api-condorcet
 
-- Code fonctionnel et compilé
-- Tests unitaires passés
-- API testée avec Postman
-- Front connecté au backend
-- PR approuvée et mergée dans develop
+Lancement de la base de données PostgreSQL :
 
-## Méthodologie
+    docker-compose up -d
 
-- Méthode : Agile / Scrum allégée
-- Durée : ? sprints (? semaines)
-- Livrable par sprint : fonctionnalité complète testée (DoD)
-- Outil de gestion : GitHub Projects
+Lancement de l’application Spring Boot :
 
-## CI/CD
+    ./mvnw spring-boot:run
 
-Une pipeline GitHub Actions sera exécutée à chaque Pull Request :
-- Lancement des tests unitaires
-- ...
-  
-PR bloquée si échec des test unitaires
+ou
+
+    mvn spring-boot:run
+
+Application accessible à l’adresse :
+
+    http://localhost:8080
+
+---
+
+## Endpoints principaux
+
+### Users
+- GET /api/users  
+- POST /api/users  
+- GET /api/users/{id}  
+- PUT /api/users/{id}  
+- DELETE /api/users/{id}  
+
+---
+
+### Posts
+- GET /api/posts  
+- POST /api/posts  
+- GET /api/posts/{id}  
+- PUT /api/posts/{id}  
+- DELETE /api/posts/{id}  
+- POST /api/posts/{id}/comments  
+
+---
+
+### Categories & Tags
+- GET /api/categories  
+- GET /api/tags  
+
+---
+
+## Tester l’API avec Postman
+
+Une collection Postman est fournie dans le projet :
+
+    blog-api.postman_collection.json
+
+### Contenu de la collection
+
+Users  
+/api/users  
+- création  
+- lecture  
+- modification  
+- suppression  
+
+Posts  
+/api/posts  
+- création  
+- modification  
+- suppression  
+- ajout et suppression de catégories  
+- ajout et suppression de tags  
+
+Comments  
+/api/comments  
+- ajout de commentaires  
+
+Categories et Tags  
+/api/categories  
+/api/tags  
+
+### Important
+
+L’application Spring Boot et la base de données PostgreSQL doivent être lancées avant d’exécuter les requêtes Postman.
+
+---
+
+##  Structure du projet
+
+    blog-api-condorcet
+    ├── src
+    │   └── main
+    │       ├── java/com/example/blogapi
+    │       │   ├── entity
+    │       │   ├── repository
+    │       │   ├── service
+    │       │   └── controller
+    │       └── resources
+    │           ├── application.yml
+    │           └── data.sql
+    ├── docker-compose.yml
+    ├── pom.xml
+    └── README.md
+
+---
+
+## Fonctionnalités implémentées
+
+✔ CRUD complet  
+✔ Relations JPA correctement configurées  
+✔ Tables de jointure ManyToMany  
+✔ Validation des données  
+✔ Gestion des erreurs  
+✔ Dates automatiques  
+
+## Contexte
+Projet réalisé dans le cadre du cours de Programmation Avancée - BAC3 Informatique
