@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "Blog API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "blog-api-condorcet"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "admin_auth",
+      "value": "Basic YWRtaW46YWRtaW4="
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List Users", "request": { "method": "GET", "url": "{{base_url}}/api/users" } },
+        { "name": "Get User by ID", "request": { "method": "GET", "url": "{{base_url}}/api/users/1" } },
+        { "name": "Create User (ADMIN)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/users", "body": { "mode": "raw", "raw": "{\n  \"username\": \"john_doe\",\n  \"email\": \"john@example.com\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\"\n}" } } },
+        { "name": "Update User (ADMIN)", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/users/1", "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Johnny\"\n}" } } },
+        { "name": "Delete User (ADMIN)", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/users/1" } }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{base_url}}/api/categories" } },
+        { "name": "Create Category (ADMIN)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/categories", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Tech\",\n  \"description\": \"Articles technologiques\"\n}" } } }
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        { "name": "List Tags", "request": { "method": "GET", "url": "{{base_url}}/api/tags" } },
+        { "name": "Create Tag (ADMIN)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/tags", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Java\"\n}" } } }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        { "name": "List Posts", "request": { "method": "GET", "url": "{{base_url}}/api/posts" } },
+        { "name": "Latest Posts", "request": { "method": "GET", "url": "{{base_url}}/api/posts/latest" } },
+        { "name": "Posts by Author", "request": { "method": "GET", "url": "{{base_url}}/api/posts/author/1" } },
+        { "name": "Create Post (ADMIN)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/posts", "body": { "mode": "raw", "raw": "{\n  \"title\": \"Mon premier post\",\n  \"content\": \"Contenu du post...\",\n  \"author\": { \"id\": 1 }\n}" } } },
+        { "name": "Add Category to Post (ADMIN)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/posts/1/category/1" } },
+        { "name": "Add Tag to Post (ADMIN)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/posts/1/tag/1" } }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        { "name": "Comments by Post", "request": { "method": "GET", "url": "{{base_url}}/api/comments/post/1" } },
+        { "name": "Create Comment (ADMIN)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "{{admin_auth}}" }], "url": "{{base_url}}/api/comments", "body": { "mode": "raw", "raw": "{\n  \"text\": \"Super article !\",\n  \"post\": { \"id\": 1 },\n  \"author\": { \"id\": 1 }\n}" } } }
+      ]
+    }
+  ]
+}
